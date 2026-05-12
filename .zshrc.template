@@ -1,0 +1,41 @@
+# prompt
+PROMPT='%F{cyan}%~%f $(__conda_env_indicator) %F{green}>%f '
+
+# show active conda env in prompt
+__conda_env_indicator() {
+    if [[ -n "$CONDA_DEFAULT_ENV" && "$CONDA_DEFAULT_ENV" != "base" ]]; then
+        echo "%F{yellow}($CONDA_DEFAULT_ENV)%f"
+    fi
+}
+
+# history
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
+setopt SHARE_HISTORY HIST_IGNORE_DUPS
+
+# >>> conda init <<<
+__conda_setup="$('/opt/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+fi
+unset __conda_setup
+# <<< conda init <<<
+
+# aliases — data sci shortcuts
+alias jl='jupyter lab --no-browser'
+alias jn='jupyter notebook --no-browser'
+alias nb='jupyter nbconvert --to notebook --execute'
+alias py='python3'
+alias ipy='ipython'
+
+# aliases — general
+alias ll='ls -la'
+alias gs='git status -sb'
+alias gd='git diff'
+
+# env tweaks
+export PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+export EDITOR=vim
+export PYTHONDONTWRITEBYTECODE=1
+export JUPYTER_PLATFORM_DIRS=1

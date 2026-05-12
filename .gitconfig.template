@@ -1,0 +1,25 @@
+[user]
+    # set after install:
+    # name = Your Name
+    # email = you@example.com
+
+[core]
+    editor = vim
+    autocrlf = input
+
+[init]
+    defaultBranch = main
+
+[pull]
+    rebase = true
+
+[push]
+    default = simple
+    autoSetupRemote = true
+
+[alias]
+    co = checkout
+    br = branch
+    st = status -sb
+    last = log -1 HEAD
+    unstage = reset HEAD --

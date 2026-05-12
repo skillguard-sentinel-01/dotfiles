@@ -1,0 +1,19 @@
+set nocompatible
+syntax on
+filetype plugin indent on
+
+set number
+set relativenumber
+set tabstop=4 shiftwidth=4 expandtab
+set autoindent smartindent
+set hlsearch incsearch ignorecase smartcase
+set ruler showcmd
+set wildmenu
+set backspace=indent,eol,start
+set clipboard=unnamed
+set scrolloff=4
+
+" leader
+let mapleader=" "
+nnoremap <leader>w :w<CR>
+nnoremap <leader>q :q<CR>

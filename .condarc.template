@@ -1,0 +1,15 @@
+channels:
+  - conda-forge
+  - defaults
+
+channel_priority: strict
+
+solver: libmamba
+
+auto_activate_base: false
+
+# pinned: stuff I don't want to silently upgrade
+pinned_packages:
+  - python>=3.11
+  - numpy>=1.26
+  - pandas>=2.1
