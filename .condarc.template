@@ -13,3 +13,6 @@ pinned_packages:
   - python>=3.11
   - numpy>=1.26
   - pandas>=2.1
+
+  # bioconda (for genomics tooling — placeholder, uncomment when needed)
+  # - bioconda
